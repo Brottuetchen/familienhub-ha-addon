@@ -48,6 +48,8 @@ fi
 
 export ENVIRONMENT=production
 export DATA_DIR="$DATA"
+# Sidebar panel: accept the path prefix, but only from Home Assistant's ingress gateway (172.30.32.2)
+export TRUST_INGRESS_HEADER=true
 # Four slashes = absolute path
 export DATABASE_URL="sqlite:////data/familienhub.db"
 

@@ -7,7 +7,7 @@ Runs the [Familienhub](https://github.com/Brottuetchen/familienhub) server (Fast
 1. In Home Assistant open **Settings -> Add-ons -> Add-on store**.
 2. Open the menu (three dots, top right) -> **Repositories** and add `https://github.com/Brottuetchen/familienhub-ha-addon`. Or use the "Add repository" button in the repository README.
 3. Install **Familienhub**. The first install builds the add-on image on your Home Assistant from the published Familienhub image; this takes a minute and needs internet access.
-4. Review the options, start the add-on and open `http://<home-assistant-address>:8000` (or **Open web UI**).
+4. Review the options, start the add-on, turn on **Show in sidebar** and open it (or go to `http://<home-assistant-address>:8000`).
 
 ## First start
 
@@ -50,9 +50,14 @@ The add-on version is the Familienhub version. When an update appears in the add
 
 The Android and iOS apps are not part of the add-on. Get them from the [Familienhub releases](https://github.com/Brottuetchen/familienhub/releases/latest) and enter the add-on's address (`http://<home-assistant-address>:8000`, or your HTTPS address) when the app asks for the server. The phone must reach that address (home Wi-Fi, VPN such as WireGuard or Tailscale, or a reverse proxy). Alternatively open the web app in Safari and use *Add to Home Screen*.
 
-## Why no Home Assistant sidebar (ingress)?
+## Home Assistant sidebar
 
-Ingress serves an add-on under a changing path prefix (`/api/hassio_ingress/<token>/`). The Familienhub web app is built for the root path `/`: its base address, service worker (`/push-sw.js`) and API calls are absolute, and push and sign-in cookies would not work in the ingress frame. Rather than offer an unreliable sidebar panel, the add-on exposes port 8000 and a web UI link. To put it into the HA sidebar anyway, add a *webpage* dashboard pointing at the hub's HTTPS address.
+Turn on **Show in sidebar** on the add-on page, or use **Open web UI**. Familienhub then opens inside Home Assistant.
+
+- Familienhub keeps its own accounts: sign in once inside the panel. Being signed in to Home Assistant is not enough.
+- Browser notifications work in the panel only if you open Home Assistant itself over HTTPS.
+- The Android and iOS apps do not use the panel. They need the address with port 8000 or your own HTTPS address.
+- Set `public_url` to an address that works outside of Home Assistant; links in notifications and invitations use it.
 
 ## Security notes
 
