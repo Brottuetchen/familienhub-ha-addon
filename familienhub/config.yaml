@@ -8,8 +8,6 @@ arch:
   - amd64
   - aarch64
 init: false
-startup: application
-boot: auto
 # SQLite database and generated keys live in /data; stop the add-on during backups for a consistent copy
 backup: cold
 # Sidebar panel. The port stays open for the Android/iOS app and for browsers outside of Home Assistant
