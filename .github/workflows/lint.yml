@@ -32,3 +32,36 @@ jobs:
           PY
       - name: ShellCheck
         run: shellcheck familienhub/run.sh
+  smoke:
+    name: Build and start like the Supervisor
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versions match
+        run: |
+          V=$(sed -n 's/^version: "\(.*\)"/\1/p' familienhub/config.yaml)
+          grep -qx "ARG BUILD_VERSION=$V" familienhub/Dockerfile
+          grep -qx "## $V" familienhub/CHANGELOG.md
+      - run: docker build -t addon familienhub
+      - name: Start with the default options
+        run: |
+          mkdir data
+          python -c 'import json, yaml; json.dump(yaml.safe_load(open("familienhub/config.yaml"))["options"], open("data/options.json", "w"))'
+          # Same network as on Home Assistant: the ingress gateway is 172.30.32.2
+          docker network create --subnet 172.30.32.0/23 hassio
+          docker run -d --name addon --network hassio --ip 172.30.33.5 -v "$PWD/data:/data" -p 8000:8000 addon
+          for _ in $(seq 60); do curl -fs localhost:8000/api/health && exit 0; sleep 2; done
+          docker logs addon; exit 1
+      - name: Sidebar panel works, and only through the ingress gateway
+        run: |
+          P=/api/hassio_ingress/test-token
+          ask() { docker run --rm --network hassio --ip "$1" --entrypoint python addon -c '
+          import sys, urllib.request
+          r = urllib.request.urlopen(urllib.request.Request("http://172.30.33.5:8000/", headers={"X-Ingress-Path": sys.argv[1]}))
+          print(r.headers); print(r.read().decode())' "$P"; }
+          ask 172.30.32.2 > gateway.txt
+          ask 172.30.33.9 > other.txt
+          grep -q "<base href=\"$P/\"" gateway.txt
+          grep -qi "x-frame-options: SAMEORIGIN" gateway.txt
+          grep -q '<base href="/"' other.txt
+          grep -qi "x-frame-options: DENY" other.txt

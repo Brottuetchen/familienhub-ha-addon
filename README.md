@@ -7,7 +7,7 @@ Home Assistant add-on for [Familienhub](https://github.com/Brottuetchen/familien
 ## Install
 
 1. Click the badge above (or in Home Assistant: **Settings -> Add-ons -> Add-on store -> menu -> Repositories** and add `https://github.com/Brottuetchen/familienhub-ha-addon`).
-2. Install **Familienhub**, start it and open `http://<home-assistant-address>:8000`.
+2. Install **Familienhub**, start it, turn on **Show in sidebar** and open it (or go to `http://<home-assistant-address>:8000`).
 3. Create the admin account on first start.
 
 Setup, options, backups and security notes: [familienhub/DOCS.md](familienhub/DOCS.md).
