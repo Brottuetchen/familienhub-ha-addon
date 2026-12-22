@@ -1,12 +1,14 @@
 # Familienhub add-on repository for Home Assistant
 
+Home Assistant calls add-ons **apps** since version 2026.2. Both words mean the same here.
+
 [![Add repository to my Home Assistant][badge]][add]
 
 Home Assistant add-on for [Familienhub](https://github.com/Brottuetchen/familienhub), a self-hosted family hub (calendar, tasks, shopping list, meals, reminders) with web app and Android/iOS apps.
 
 ## Install
 
-1. Click the badge above (or in Home Assistant: **Settings -> Add-ons -> Add-on store -> menu -> Repositories** and add `https://github.com/Brottuetchen/familienhub-ha-addon`).
+1. Click the badge above (or in Home Assistant: **Settings -> Apps -> app store -> menu -> Repositories** and add `https://github.com/Brottuetchen/familienhub-ha-addon`).
 2. Install **Familienhub**, start it, turn on **Show in sidebar** and open it (or go to `http://<home-assistant-address>:8000`).
 3. Create the admin account on first start.
 
