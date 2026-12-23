@@ -4,7 +4,7 @@ Runs the [Familienhub](https://github.com/Brottuetchen/familienhub) server (Fast
 
 ## Install
 
-1. In Home Assistant open **Settings -> Add-ons -> Add-on store**.
+1. In Home Assistant open **Settings -> Apps** and there the app store (before version 2026.2: **Settings -> Add-ons -> Add-on store**).
 2. Open the menu (three dots, top right) -> **Repositories** and add `https://github.com/Brottuetchen/familienhub-ha-addon`. Or use the "Add repository" button in the repository README.
 3. Install **Familienhub**. The first install builds the add-on image on your Home Assistant from the published Familienhub image; this takes a minute and needs internet access.
 4. Review the options, start the add-on, turn on **Show in sidebar** and open it (or go to `http://<home-assistant-address>:8000`).
@@ -44,7 +44,7 @@ Home Assistant backups include this folder automatically. The add-on is set to a
 
 ## Updating
 
-The add-on version is the Familienhub version. When an update appears in the add-on store, read the changelog and update; the database migrates automatically on start. Back up first (**Settings -> System -> Backups**).
+The add-on version is the Familienhub version. When an update appears in Home Assistant, read the changelog and update; the database migrates automatically on start. Back up first (**Settings -> System -> Backups**).
 
 ## Mobile apps
 
@@ -54,6 +54,7 @@ The Android and iOS apps are not part of the add-on. Get them from the [Familien
 
 Turn on **Show in sidebar** on the add-on page, or use **Open web UI**. Familienhub then opens inside Home Assistant.
 
+- Everyone with a Home Assistant account sees the entry, not only admins.
 - Familienhub keeps its own accounts: sign in once inside the panel. Being signed in to Home Assistant is not enough.
 - Browser notifications work in the panel only if you open Home Assistant itself over HTTPS.
 - The Android and iOS apps do not use the panel. They need the address with port 8000 or your own HTTPS address.

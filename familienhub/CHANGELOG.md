@@ -3,7 +3,7 @@
 ## 1.1.0
 
 - Based on the Familienhub image `ghcr.io/brottuetchen/familienhub:1.1.0`.
-- **Familienhub in the Home Assistant sidebar.** After updating, turn on **Show in sidebar** on the add-on page. You sign in to Familienhub once inside the panel. Port 8000 stays available for the Android/iOS app and other browsers.
+- **Familienhub in the Home Assistant sidebar.** After updating, turn on **Show in sidebar** on the add-on page. All Home Assistant users see the entry, not only admins. You sign in to Familienhub once inside the panel. Port 8000 stays available for the Android/iOS app and other browsers.
 - New in Familienhub since 1.0.0-beta.3: faster opening, a settings screen of its own, named lists, hiding unused areas, resetting forgotten passwords, access keys with limited rights, plugins with their own pages, and two more plugins in the store (Recap and Advent calendar, both in German). Full list: https://github.com/Brottuetchen/familienhub/blob/main/CHANGELOG.md
 - The database migrates on start. Make a Home Assistant backup of the add-on before updating.
 
