@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1
+
+- Based on the Familienhub image `ghcr.io/brottuetchen/familienhub:1.1.1`.
+- The web app no longer loads fonts from Google; emojis and other scripts come from the hub.
+- Fixed: a named list for someone else showed an error although it was created, the profile mentioned Authentik on hubs without it, and the browser's back button did nothing after opening the app from a notification or a sign-in.
+- No database changes since 1.1.0.
+
 ## 1.1.0
 
 - Based on the Familienhub image `ghcr.io/brottuetchen/familienhub:1.1.0`.
