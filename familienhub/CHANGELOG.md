@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Based on the Familienhub image `ghcr.io/brottuetchen/familienhub:1.2.0`.
+- New in Familienhub: plugin cards with a switch and a moving picture (for example a camera), photos that open large inside the app, a menu at the bottom on upright tablets, and a Today screen that refreshes itself every five minutes.
+- Fixed: photos on a card were cut to a flat strip, swipeable cards could not be pulled with the mouse, and the weather was missing on Today. Full list: https://github.com/Brottuetchen/familienhub/blob/main/CHANGELOG.md
+- No database changes since 1.1.1.
+
 ## 1.1.1
 
 - Based on the Familienhub image `ghcr.io/brottuetchen/familienhub:1.1.1`.
